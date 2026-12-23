@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>CryptoLab — Arya Saputra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topline">
+      <a class="brand" href="#" aria-label="CryptoLab beranda"><span class="brand-mark">C.</span><span>CryptoLab</span></a>
+      <div class="header-meta">
+        <span class="live-status"><span class="status-dot"></span><span id="algorithmBadge">Vigenère</span><span class="badge-divider">/</span><span id="modulusBadge">mod 26</span></span>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti ke tema gelap"><span id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button>
+      </div>
+    </div>
+    <div class="identity-strip">
+      <div class="identity-names"><div class="identity-member"><span>ARYA SAPUTRA</span><span class="identity-sep">/</span><span class="member-nim">A11.2024.15930</span></div><div class="identity-member"><span>BAYU</span><span class="identity-sep">/</span><span class="member-nim">A11.2024.15921</span></div></div><span class="identity-sep">/</span><span>A11.4315</span>
+      <span class="identity-program">Teknik Informatika · UDINUS</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div class="intro-grid">
+        <div>
+          <h1>Pesan rahasia,<br><em>logika terbuka.</em></h1>
+          <p class="intro-copy">Eksplorasi cipher klasik melalui teks dan citra digital. Atur kunci, amati proses, dan uji hasilnya langsung di browser.</p>
+        </div>
+        <div class="intro-index"><span>01 — 04</span><span>INTERACTIVE<br>CRYPTOGRAPHY</span></div>
+      </div>
+    </section>
+
+    <section class="control-panel panel" aria-labelledby="controlHeading">
+      <div class="section-heading">
+        <div><span class="section-number">01</span><h2 id="controlHeading">Konfigurasi operasi</h2></div>
+        <span class="panel-note">PILIH PARAMETER CIPHER</span>
+      </div>
+      <div class="control-grid">
+        <label class="control-field"><span class="field-label">TIPE INPUT</span>
+          <select id="inputType" class="select-control"><option value="text">Teks</option><option value="image">Foto / Citra Digital</option></select>
+        </label>
+        <label class="control-field"><span class="field-label">ALGORITMA</span>
+          <select id="algorithm" class="select-control"><option value="vigenere">Vigenère Cipher</option><option value="hill">Hill Cipher</option></select>
+        </label>
+        <label id="matrixSizeField" class="control-field hidden"><span class="field-label">UKURAN MATRIKS HILL</span>
+          <select id="matrixSize" class="select-control"><option value="2">2 × 2</option><option value="3">3 × 3</option></select>
+        </label>
+        <label class="control-field"><span class="field-label">MODE OPERASI</span>
+          <select id="mode" class="select-control"><option value="encrypt">Enkripsi</option><option value="decrypt">Dekripsi</option></select>
+        </label>
+      </div>
+      <div class="key-area">
+        <div id="vigenereKeyPanel" class="key-panel">
+          <label for="vigenereKey" class="field-label">KUNCI VIGENÈRE</label>
+          <div class="key-input-row"><input id="vigenereKey" class="text-control mono" type="text" value="CRYPTO" autocomplete="off" spellcheck="false"><span id="keyHint" class="key-hint">Huruf A–Z · diulang sepanjang pesan</span></div>
+        </div>
+        <div id="hillKeyPanel" class="key-panel hidden">
+          <div class="key-panel-head"><span class="field-label">MATRIKS KUNCI K</span><div class="key-actions"><button id="presetKey" type="button" class="text-button">Preset valid</button><button id="randomKey" type="button" class="text-button">Acak kunci valid ↻</button></div></div>
+          <div class="matrix-and-status"><div id="matrixGrid" class="matrix-grid" aria-label="Matriks kunci Hill"></div><div id="matrixStatus" class="matrix-status" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="control-footer"><span id="operationHint">Huruf alfabet diproses dengan aritmetika modulo 26.</span><span id="keyStatus" class="key-status"><span class="status-dot"></span> Siap diproses</span></div>
+    </section>
+
+    <section class="workspace-section" aria-labelledby="workspaceHeading">
+      <div class="section-heading workspace-title">
+        <div><span class="section-number">02</span><h2 id="workspaceHeading">Ruang kerja</h2></div>
+        <div class="workspace-actions"><button id="useOutput" class="button button-outline" type="button" disabled>Gunakan output sebagai input <span>↙</span></button><button id="resetButton" class="button button-quiet" type="button">Reset</button></div>
+      </div>
+      <div class="work-grid">
+        <article class="work-card panel">
+          <div class="card-head"><div><span class="card-kicker">SUMBER · 01</span><h3>Input</h3></div><span id="inputTypeTag" class="card-tag">TEXT / A–Z</span></div>
+          <textarea id="textInput" class="text-area mono" placeholder="Ketik atau tempel pesan di sini…" spellcheck="false">KRIPTOGRAFI</textarea>
+          <div id="imageInputArea" class="image-input-area hidden">
+            <label id="dropZone" class="drop-zone" for="imageFile"><span class="upload-icon">↑</span><strong>Letakkan citra di sini</strong><span>atau klik untuk memilih file · PNG/JPG/WebP</span><input id="imageFile" type="file" accept="image/*" hidden></label>
+            <div class="sample-row"><span class="field-label">GAMBAR UJI</span><button type="button" class="sample-button" data-sample="geometry">Pola geometris</button><button type="button" class="sample-button" data-sample="gradient">Gradien RGB</button><button type="button" class="sample-button" data-sample="udinus">Kartu UDINUS</button></div>
+            <div class="image-frame input-frame"><canvas id="inputCanvas" aria-label="Pratinjau gambar input"></canvas><div id="inputCanvasPlaceholder" class="canvas-placeholder">Pilih gambar uji atau unggah citra</div></div>
+            <div class="image-meta"><span id="inputImageInfo">Belum ada citra</span><label class="metadata-import" for="metadataFile">Impor metadata JSON<input id="metadataFile" type="file" accept=".json,application/json" hidden></label></div>
+          </div>
+          <div class="card-foot"><span id="inputCount">11 karakter · dinormalisasi A–Z</span><span class="mono card-index">IN</span></div>
+        </article>
+        <article class="work-card panel output-card">
+          <div class="card-head"><div><span class="card-kicker">HASIL · 02</span><h3>Output</h3></div><span id="outputTypeTag" class="card-tag">MENUNGGU PROSES</span></div>
+          <textarea id="textOutput" class="text-area mono output-area" placeholder="Hasil cipher akan tampil di sini…" readonly spellcheck="false"></textarea>
+          <div id="imageOutputArea" class="image-output-area hidden">
+            <div class="image-frame output-frame"><canvas id="outputCanvas" aria-label="Pratinjau gambar output"></canvas><div id="outputCanvasPlaceholder" class="canvas-placeholder">Output citra akan tampil di sini</div></div>
+            <div class="image-meta"><span id="outputImageInfo">Belum diproses</span><span id="paddingMeta" class="mono"></span></div>
+          </div>
+          <div class="card-foot"><span id="outputCount">Output menunggu proses</span><span class="mono card-index">OUT</span></div>
+        </article>
+      </div>
+      <div class="process-row"><div id="processMessage" class="process-message" aria-live="polite">Atur parameter, lalu jalankan operasi.</div><div class="process-actions"><button id="downloadMetadata" class="button button-outline hidden" type="button">Unduh metadata JSON</button><button id="downloadButton" class="button button-outline" type="button" disabled>Unduh .txt</button><button id="processButton" class="button button-primary" type="button">Enkripsi pesan <span>↗</span></button></div></div>
+    </section>
+
+    <section class="analytics-section panel" aria-labelledby="analyticsHeading">
+      <div class="section-heading analytics-head">
+        <div><span class="section-number">03</span><h2 id="analyticsHeading">Analitik & jejak proses</h2></div>
+        <span id="analyticsMode" class="panel-note">MODE TEKS</span>
+      </div>
+      <div id="textAnalytics" class="analytics-content">
+        <div id="stepsPanel" class="tab-panel"><h3 class="analytics-subheading">Rincian langkah perhitungan</h3><div id="stepsEmpty" class="empty-state">Hasil perhitungan per huruf atau blok matriks akan muncul setelah operasi dijalankan.</div><div id="stepsTableWrap" class="table-wrap hidden"><table class="data-table"><thead id="stepsHead"></thead><tbody id="stepsBody"></tbody></table></div></div>
+        <div id="frequencyPanel" class="tab-panel"><h3 class="analytics-subheading">Grafik frekuensi huruf</h3><div class="chart-caption"><span>Distribusi karakter alfabet</span><span class="mono">A — Z</span></div><canvas id="frequencyCanvas" class="chart-canvas" height="230" aria-label="Grafik frekuensi huruf"></canvas><div class="legend"><span><i class="legend-dot input-dot"></i>Input</span><span><i class="legend-dot output-dot"></i>Output</span></div></div>
+      </div>
+      <div id="imageAnalytics" class="analytics-content hidden">
+        <div id="histogramPanel" class="tab-panel"><h3 class="analytics-subheading">Histogram RGB</h3><div class="chart-caption"><span>Distribusi kanal RGB · input vs output</span><span class="mono">0 — 255</span></div><canvas id="histogramCanvas" class="chart-canvas" height="250" aria-label="Histogram kanal RGB"></canvas><div class="legend"><span><i class="legend-dot input-dot"></i>Input</span><span><i class="legend-dot output-dot"></i>Output</span></div></div>
+        <div id="metricsPanel" class="tab-panel"><h3 class="analytics-subheading">Metrik evaluasi</h3><div id="metricsEmpty" class="empty-state">Metrik komparatif tampil setelah gambar diproses.</div><div id="metricsGrid" class="metrics-grid hidden"></div></div>
+        <div id="pixelsPanel" class="tab-panel"><h3 class="analytics-subheading">Sampel matriks piksel 5×5 · kanal R</h3><div id="pixelsEmpty" class="empty-state">Matriks sampel kanal R muncul setelah gambar diproses.</div><div id="pixelSamples" class="pixel-samples hidden"></div></div>
+      </div>
+    </section>
+
+    <section class="method-note">
+      <span class="section-number">NOTE</span><p><strong>Catatan metode.</strong> Pemrosesan dilakukan sepenuhnya di browser. Untuk Hill Cipher citra dengan jumlah piksel yang tidak habis dibagi ukuran blok, unduh dan simpan metadata JSON bersama PNG agar dekripsi lintas sesi dapat mengembalikan piksel padding secara tepat.</p>
+    </section>
+  </main>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
