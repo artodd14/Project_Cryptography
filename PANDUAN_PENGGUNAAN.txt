@@ -1,0 +1,164 @@
+PANDUAN PENGGUNAAN CRYPTOLAB
+============================
+
+CryptoLab adalah aplikasi pembelajaran cipher klasik. Semua proses dilakukan
+di browser; aplikasi tidak mengirim pesan atau gambar ke backend.
+
+
+1. MEMULAI APLIKASI
+-------------------
+1. Buka berkas index.html menggunakan browser.
+2. Koneksi internet diperlukan untuk memuat Tailwind CSS dan font dari CDN.
+3. Pilih tipe input, algoritma, dan mode operasi pada bagian Konfigurasi Operasi.
+4. Masukkan pesan atau citra, atur kunci, lalu tekan tombol Enkripsi atau
+   Dekripsi.
+5. Hasil dan analitik tampil setelah proses berhasil.
+
+
+2. PILIHAN OPERASI
+------------------
+
+Tipe Input
+  Teks: memproses huruf A-Z dengan modulo 26.
+  Foto / Citra Digital: memproses kanal warna R, G, B dengan modulo 256.
+
+Algoritma
+  Vigenere Cipher: setiap nilai pesan digeser berdasarkan kunci yang diulang.
+  Hill Cipher: blok nilai pesan dikalikan dengan matriks kunci.
+
+Mode Operasi
+  Enkripsi: mengubah pesan asli menjadi ciphertext.
+  Dekripsi: mengubah ciphertext kembali menjadi plaintext.
+
+
+3. VIGENERE CIPHER
+------------------
+
+Mode teks:
+  1. Masukkan kunci pada kolom Kunci Vigenere.
+  2. Kunci otomatis diubah menjadi huruf besar A-Z; karakter lain dihapus.
+  3. Masukkan teks lalu pilih Enkripsi atau Dekripsi.
+
+Mode foto:
+  1. Masukkan kunci yang tidak kosong. Kunci diubah menjadi byte UTF-8.
+  2. Byte kunci diulang pada tiap kanal R, G, dan B.
+  3. Kanal alpha tidak diubah.
+
+Gunakan kunci yang sama untuk mengenkripsi dan mendekripsi.
+
+
+4. HILL CIPHER
+--------------
+
+1. Pilih Hill Cipher. Tentukan ukuran matriks 2x2 atau 3x3.
+2. Isi elemen matriks sendiri, atau gunakan:
+     Preset Valid       Mengisi matriks preset yang dapat digunakan.
+     Acak Kunci Valid   Membuat matriks valid secara acak.
+3. Periksa status matriks. Matriks harus memenuhi gcd(det(K), M) = 1:
+     M = 26 untuk teks.
+     M = 256 untuk foto.
+4. Informasi determinan dan invers matriks ditampilkan sebagai pemeriksaan.
+   Jika matriks tidak memiliki invers, proses diblokir.
+5. Simpan matriks yang sama untuk proses dekripsi.
+
+Hill untuk teks:
+  Teks diproses dalam blok berukuran 2 atau 3 huruf. Huruf selain A-Z,
+  termasuk spasi dan tanda baca, dihapus saat normalisasi.
+  Jika panjang teks tidak pas dengan ukuran blok, aplikasi menambahkan X.
+  Tombol Gunakan Output sebagai Input memindahkan hasil dan membantu
+  menghilangkan padding X dari dekripsi dalam sesi yang sama.
+
+Hill untuk foto:
+  Kanal R, G, dan B diproses terpisah dalam blok nilai berukuran 2 atau 3.
+  Padding 0 ditambahkan jika jumlah nilai kanal tidak pas dengan blok.
+  Kanal alpha dipertahankan. Untuk dekripsi, gunakan matriks dan ukuran
+  yang sama seperti saat enkripsi.
+
+
+5. MEMASUKKAN TEKS DAN FOTO
+---------------------------
+
+Teks:
+  Ketik atau tempel pesan pada kotak Input. Hanya huruf A-Z yang diproses;
+  hasil tidak menyimpan spasi, angka, atau tanda baca dari teks asal.
+
+Foto:
+  Pilih Foto / Citra Digital, lalu unggah file dengan memilih area unggah
+  atau menyeret file ke area tersebut.
+  Bisa juga memilih salah satu gambar uji:
+    Pola Geometris
+    Gradien RGB
+    Kartu UDINUS
+
+
+6. OUTPUT, UJI BALIK, DAN UNDUHAN
+---------------------------------
+
+Gunakan Output sebagai Input:
+  Memindahkan hasil ke kotak input dan mengaktifkan mode Dekripsi.
+  Untuk Hill teks, gunakan tombol ini pada sesi yang sama agar padding X
+  yang ditambahkan saat enkripsi dapat ditangani dengan tepat.
+  Untuk Hill foto, metadata padding sesi tetap digunakan.
+
+Unduh:
+  Teks  -> tombol Unduh .txt.
+  Foto  -> tombol Unduh PNG lossless.
+  Hill foto -> setelah enkripsi, unduh juga metadata JSON jika ingin
+               melanjutkan dekripsi di sesi lain.
+
+Dekripsi Hill foto lintas sesi:
+  1. Simpan PNG terenkripsi dan file metadata JSON pasangannya.
+  2. Pilih Hill Cipher, ukuran matriks, mode Dekripsi, dan matriks kunci
+     yang sama seperti saat enkripsi.
+  3. Unggah PNG terenkripsi.
+  4. Pilih Impor Metadata JSON dan buka file metadata pasangannya.
+  5. Jalankan Dekripsi. Metadata harus cocok dengan gambar dan matriks.
+
+Reset:
+  Mengosongkan input teks dan citra, membersihkan output, mengembalikan
+  kunci Vigenere ke CRYPTO, dan mengembalikan matriks aktif ke preset.
+
+
+7. ANALITIK
+-----------
+
+Analitik teks:
+  Rincian langkah perhitungan menunjukkan nilai huruf, keystream atau blok
+  matriks, operasi modulo, dan hasil.
+  Grafik frekuensi menunjukkan jumlah kemunculan huruf A-Z pada input dan
+  output.
+
+Analitik foto:
+  Histogram RGB membandingkan distribusi nilai kanal input dan output.
+  Shannon Entropy merangkum distribusi nilai RGB; entropy kanal R, G, dan B
+  ditampilkan terpisah.
+  MSE mengukur rata-rata selisih kuadrat piksel; PSNR menyatakan perbedaan
+  tersebut dalam dB.
+  Korelasi horizontal, vertikal, dan diagonal mengukur kemiripan nilai
+  piksel bertetangga pada arah tersebut.
+  NPCR adalah persentase nilai kanal RGB yang berubah. UACI adalah rata-rata
+  besar perubahan nilai kanal RGB pada skala 0-255.
+  Sampel matriks piksel 5x5 membandingkan nilai kanal R di sudut kiri atas
+  citra input dan output.
+
+
+8. TEMA DAN PEMECAHAN MASALAH
+-----------------------------
+
+Tema:
+  Gunakan tombol Dark Mode / Light Mode pada header untuk mengganti tema.
+
+Pesan proses tidak berjalan:
+  Pastikan input tersedia dan kunci tidak kosong.
+  Untuk Hill, pastikan status matriks menyatakan valid pada modulo aktif.
+
+Dekripsi Hill foto ditolak:
+  Pastikan file PNG, metadata JSON, ukuran matriks, matriks kunci, dan
+  dimensi gambar sesuai dengan proses enkripsi.
+
+
+CATATAN
+-------
+CryptoLab dibuat untuk pembelajaran dan demonstrasi cipher klasik.
+Jangan gunakan cipher ini untuk melindungi data sensitif dalam penggunaan
+nyata.

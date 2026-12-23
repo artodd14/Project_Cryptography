@@ -45,3 +45,7 @@ Tailwind CSS dan font web dimuat dari CDN, sehingga koneksi internet diperlukan 
 
 - Untuk Hill Cipher citra, dekripsi lintas sesi memerlukan PNG hasil dan metadata JSON yang sesuai. Gunakan matriks kunci yang sama saat dekripsi.
 - Aplikasi ini ditujukan untuk pembelajaran cipher klasik, bukan untuk melindungi data sensitif dalam penggunaan nyata.
+
+## Panduan penggunaan
+
+Lihat [PANDUAN_PENGGUNAAN.txt](./PANDUAN_PENGGUNAAN.txt) untuk langkah operasi setiap fitur.
