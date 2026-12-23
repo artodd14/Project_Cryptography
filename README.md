@@ -38,7 +38,7 @@ Tailwind CSS dan font web dimuat dari CDN, sehingga koneksi internet diperlukan 
 ## Identitas proyek
 
 - **Anggota:** Arya Saputra (`A11.2024.15930`) dan Bayu Pangreksa Buwana (`A11.2024.15920`)
-- **Kelompok:** A11.4315
+- **Kelompok:** A11.4509
 - **Program studi:** Teknik Informatika, Universitas Dian Nuswantoro (UDINUS)
 
 ## Catatan penggunaan
