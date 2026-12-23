@@ -74,3 +74,7 @@ h1 em{font-family:var(--display);font-style:normal;color:var(--accent);text-shad
 .metric-card{padding:10px 12px;border-width:1px;box-shadow:1px 1px 0 var(--shadow)}
 .identity-member{grid-template-columns:180px 10px auto}
 @media(max-width:600px){.identity-names{width:100%;min-width:0}.identity-member{grid-template-columns:minmax(0,1fr) 8px auto;gap:6px}}
+.analytics-content,.analytics-content>*{min-width:0}
+.table-wrap{min-width:0;max-width:100%;overflow-x:auto}
+.data-table{min-width:max-content}
+@media(max-width:850px){.analytics-content{grid-template-columns:minmax(0,1fr)}#imageAnalytics #pixelsPanel{grid-column:auto}}
